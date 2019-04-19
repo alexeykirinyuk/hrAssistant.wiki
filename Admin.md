@@ -12,12 +12,37 @@
 | questions   | Question[] | not empty                       | список вопросов                   |                  |
 | isSubmitted | boolean    | false/true                      | подтверждена ли Анкета, Если isSubmitted = true, то изменять анкету нельзя, только создавать | false
 
-### Position
+### Vacancy (Position)
 
-| Название    | Тип        | Валидация                       | Описание                          | Пример           |
-|-------------|------------|---------------------------------|-----------------------------------|------------------|
-| id          | long       | уникальность                    | уникальный идентфикатор           |                  |
-| title       | string     | not empty и уникальность        | название должности                | Senior Developer |
+| Название    | Тип        |
+|-------------|------------|
+| id          | long       |
+| title       | string     |
+| teamId      | long       |
+| team        | Team       |
+
+### Team
+
+| Название    | Тип        |
+|-------------|------------|
+| id          | long       |
+| title       | string     |
+| teamLeadUsername  | long       |
+| teamLead    | User       |
+
+### User
+
+| Название    | Тип        |
+| username    | string (key) |
+| firstName   | string     |
+| lastName    | string     |
+| role        | Role       |
+| password    | Role       |
+
+### Role
+
+* HR - может сабмитить Form
+* Team Lead - может создавать/валидировать Form
 
 ### Question
 
@@ -60,6 +85,8 @@
 | lastName         | string     |      not null not empty         | фамилия                           |
 | email            | string     |       email nnne                | почта                             |
 | phone            | string     |       phone nnne                | телефон                           |
+| formSagaId       | long       |                                 |                                   |
+| formSaga         | FormSaga   |                                 |                                   |
 
 
 ### FormSaga
@@ -70,6 +97,7 @@
 | formId           | long           |                                 | идентификатор формы               |
 | candidateToken   | string         |                                 | идентификатор кандидата           |
 | questionSagas    | QuestionSaga[] |                                 | список ответов                    |
+| grade            | long           | 0 <= x <= 10                    | оценка                            |
 
 ### QuestionSaga (abstract)
 
@@ -108,3 +136,23 @@
 |------------------|------------|---------------------------------|-----------------------------------|------------------|
 | answers          | Option[]   |                                 | ответы                            |                  |
 
+### Странички
+
+* Редактирование пользователей (HR)
+
+| Username | Display Name | Role |
+
+** Создать пользователя
+** Редактировать пользователя
+
+* Редактирование комманд (HR)
+** Создать/Удалить/Редатировать
+
+* Редактирование вакансий (HR)
+** Создать/Редактировать вакансию
+
+* Редактирование форм (HR, Team Lead)
+** Создать/Редактировать
+
+* Просмотр кандидатов
+| Full Name |  | 
