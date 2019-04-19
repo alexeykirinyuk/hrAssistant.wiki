@@ -32,12 +32,13 @@
 
 ### User
 
-| Название    | Тип        |
+| Название    | Тип          |
+|-------------|--------------|
 | username    | string (key) |
-| firstName   | string     |
-| lastName    | string     |
-| role        | Role       |
-| password    | Role       |
+| firstName   | string       |
+| lastName    | string       |
+| role        | Role         |
+| password    | Role         |
 
 ### Role
 
